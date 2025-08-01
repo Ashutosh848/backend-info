@@ -25,6 +25,7 @@ class RoleViewSet(BulkActionMixin, viewsets.ModelViewSet):
         """Get all available permissions."""
         permissions = Permission.objects.all()
         serializer = PermissionSerializer(permissions, many=True)
+        print("akjdkasdkadjkasd")
         return Response(serializer.data)
     
     @action(detail=True, methods=['get'])
