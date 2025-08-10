@@ -131,7 +131,7 @@ LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 
 USE_I18N = True
-
+    
 USE_TZ = True
 
 
@@ -199,6 +199,12 @@ SOCIALACCOUNT_PROVIDERS = {
     }
 }
 
+SOCIALACCOUNT_PROVIDERS['google']['APP'] = {
+    'client_id': config('GOOGLE_CLIENT_ID'),
+    'secret': config('GOOGLE_CLIENT_SECRET'),
+    'key': ''
+}   
+
 # Email settings (for account verification)
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
@@ -206,6 +212,11 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "http://localhost:5173",       # ✅ Add this
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",       # ✅ Optionally add this too
+
 ]
 
 # django-allauth settings
@@ -251,4 +262,12 @@ LOGGING = {
             'propagate': False,
         },
     },
+}
+
+SSO_SETTINGS = {
+    'PRIVATE_KEY_PATH': os.path.join(BASE_DIR, 'keys', 'private_key.pem'),
+    'PUBLIC_KEY_PATH': os.path.join(BASE_DIR, 'keys', 'public_key.pem'),
+    'TOKEN_EXPIRY_SECONDS': 30,  # Very short for security
+    'ALGORITHM': 'RS256',
+    'ISSUER': 'your-auth-server',  # Change this to your domain
 }
