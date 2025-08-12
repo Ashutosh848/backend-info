@@ -20,6 +20,8 @@ urlpatterns = [
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 
+    path('api/sso/', include('sso.urls')),    # New SSO URLs
+
     path('api/token/verify/', TokenVerifyView.as_view(), name='token_verify'),  
     # ✅ Google Login endpoint
     path('api/google-login/', GoogleLoginView.as_view(), name='google-login'),

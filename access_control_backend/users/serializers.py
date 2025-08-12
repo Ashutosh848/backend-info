@@ -70,12 +70,6 @@ class UserSerializer(serializers.ModelSerializer):
             group_ids = set()
             for role in roles:
                 group_ids.update(role.groups.values_list('id', flat=True))
-
-            # if group_ids:
-            #     instance.groups.set(group_ids)
-            # else:
-            #     instance.groups.clear()
-
         return instance
 
 

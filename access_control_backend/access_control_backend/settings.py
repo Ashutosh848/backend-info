@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-o++o!dmedv+6epm2f+^od8n77pxvu5vm4=!m!1#8s*zv-@)ek+"
+SECRET_KEY = config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)
 
@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'groups',
     'applications',
     'utils',
+    'sso',
 ]
 
 MIDDLEWARE = [
@@ -219,6 +220,12 @@ CORS_ALLOWED_ORIGINS = [
 
 ]
 
+TRUSTED_CHILD_APPS = [
+    "https://infoobjects.beehivehcm.com/",
+]
+
+CORS_ALLOW_CREDENTIALS = True
+
 # django-allauth settings
 ACCOUNT_USER_MODEL_USERNAME_FIELD = None
 ACCOUNT_EMAIL_REQUIRED = True
@@ -271,3 +278,19 @@ SSO_SETTINGS = {
     'ALGORITHM': 'RS256',
     'ISSUER': 'your-auth-server',  # Change this to your domain
 }
+
+# TRUSTED_CHILD_APPS = [
+#     'https://mail.google.com',
+#     'https://calendar.google.com',
+#     'https://drive.google.com',
+#     'https://docs.google.com',
+#     'https://sheets.google.com',
+#     'https://slides.google.com',
+#     'http://127.0.0.1:8000/admin/',
+#     'http://127.0.0.1:8000/admin/login/?next=/admin/',
+
+#     # Add any other applications you want to allow SSO access to
+#     # For testing, you might want to add:
+#     # 'http://localhost:3000',  # If you have a local test app
+#     # 'http://localhost:8080',  # Another local test app
+# ]
